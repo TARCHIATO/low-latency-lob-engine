@@ -1,0 +1,57 @@
+{
+  "name": "low-native-san",
+  "repo": "low-latency-lob-engine",
+  "flags": [
+    "-DLOB_USE_NATIVE_ARCH=ON",
+    "-DCMAKE_CXX_FLAGS=-fsanitize=address,undefined -fno-omit-frame-pointer",
+    "-DCMAKE_EXE_LINKER_FLAGS=-fsanitize=address,undefined"
+  ],
+  "targets": null,
+  "regex": null,
+  "repeat": null,
+  "post": null,
+  "build_type": "Release",
+  "expected_config_failure": false,
+  "steps": [
+    {
+      "step": "configure",
+      "command": [
+        "cmake",
+        "-S",
+        "/local/local_host/admission/low-latency-lob-engine",
+        "-B",
+        "/local/local_host/admission/low-latency-lob-engine/build-low-native-san",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DCMAKE_CXX_COMPILER=/usr/bin/clang++",
+        "-DLOB_USE_NATIVE_ARCH=ON",
+        "-DCMAKE_CXX_FLAGS=-fsanitize=address,undefined -fno-omit-frame-pointer",
+        "-DCMAKE_EXE_LINKER_FLAGS=-fsanitize=address,undefined"
+      ],
+      "exit_code": 0,
+      "seconds": 1.2597544590000211
+    },
+    {
+      "step": "build",
+      "command": [
+        "cmake",
+        "--build",
+        "/local/local_host/admission/low-latency-lob-engine/build-low-native-san",
+        "--parallel",
+        "2"
+      ],
+      "exit_code": 0,
+      "seconds": 431.39610625
+    },
+    {
+      "step": "tests",
+      "command": [
+        "/bin/sh",
+        "-c",
+        "ulimit -s 32768; exec ctest --test-dir /local/local_host/admission/low-latency-lob-engine/build-low-native-san --output-on-failure --timeout 120 -j 1 --output-junit /local/local_host/admission/.validation/final-review/low-native-san.xml"
+      ],
+      "exit_code": 0,
+      "seconds": 67.97517725
+    }
+  ],
+  "status": "passed"
+}

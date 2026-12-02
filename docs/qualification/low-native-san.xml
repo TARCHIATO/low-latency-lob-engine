@@ -1,0 +1,786 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="Darwin-clang++"
+	tests="131"
+	failures="0"
+	disabled="0"
+	skipped="0"
+	hostname="wifi-student24-nat-inside-354.sri.ucl.ac.be"
+	time="67"
+	timestamp="2026-12-01T10:16:45"
+	>
+	<testcase name="reliability" classname="reliability" time="1.10495" status="run">
+		<properties/>
+		<system-out>RELIABILITY TESTS PASSED
+</system-out>
+	</testcase>
+	<testcase name="professional_features" classname="professional_features" time="0.284351" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="lob_engine" classname="lob_engine" time="1.31148" status="run">
+		<properties/>
+		<system-out>=======================================
+  STARTING LOB ENGINE TEST SUITE
+=======================================
+
+=== Test 1: Order insertion &amp; price priority validation (AAPL) ===
+[NON-XML-CHAR-0x1B][32m[PASS][NON-XML-CHAR-0x1B][0m Best Bid correctly identified (descending price priority validated)
+[NON-XML-CHAR-0x1B][32m[PASS][NON-XML-CHAR-0x1B][0m Best Ask correctly identified (ascending price priority validated)
+
+=== Test 2: Partial and full order execution handling (MSFT) ===
+[NON-XML-CHAR-0x1B][32m[PASS][NON-XML-CHAR-0x1B][0m Partial execution: Quantity reduced while price level remains active
+[NON-XML-CHAR-0x1B][32m[PASS][NON-XML-CHAR-0x1B][0m Full execution: Order removed and price level cleaned
+
+=== Test 3: Order cancellations (X) and deletions (D) (TSLA) ===
+[NON-XML-CHAR-0x1B][32m[PASS][NON-XML-CHAR-0x1B][0m Partial cancellation (Cancel 'X') validated
+[NON-XML-CHAR-0x1B][32m[PASS][NON-XML-CHAR-0x1B][0m Full deletion (Delete 'D') validated
+
+=== Test 4: Order replacement handling (U) (NVDA) ===
+[NON-XML-CHAR-0x1B][32m[PASS][NON-XML-CHAR-0x1B][0m Replacement (Replace 'U'): Original ID removed, new order inserted, price updated
+
+=======================================
+[NON-XML-CHAR-0x1B][32mALL TESTS PASSED SUCCESSFULLY![NON-XML-CHAR-0x1B][0m
+=======================================
+</system-out>
+	</testcase>
+	<testcase name="stress_engine" classname="stress_engine" time="1.939" status="run">
+		<properties/>
+		<system-out>=======================================
+  STARTING HFT STRESS TEST (500k ops)
+=======================================
+[PASS] High-volume order flow completed successfully.
+       Duration: 226 ms (2212389 ops/sec)
+
+=== Running Preallocated Capacity Module ===
+[PASS] Successfully added 1500000 concurrent orders.
+       Filled the configured active-order capacity without hot-path allocation.
+       Capacity-fill Duration: 536 ms (357.734 ns / order insertion)
+[PASS] Data integrity and deterministic capacity rejection verified.
+[PASS] Cleaned up 1500000 capacity orders in 385 ms (All recycled into the preallocated pool).
+
+=== Running Edge Case Validation ===
+[PASS] Robustness: Unknown order cancellation ignored.
+[PASS] Robustness: Unknown order execution ignored.
+[PASS] Robustness: Unknown order deletion ignored.
+[PASS] Memory integrity: Order book empty after stress test.
+
+=======================================
+[NON-XML-CHAR-0x1B][32mSTRESS TEST SUCCESSFULLY COMPLETED[NON-XML-CHAR-0x1B][0m
+=======================================
+</system-out>
+	</testcase>
+	<testcase name="stable_vector" classname="stable_vector" time="0.431984" status="run">
+		<properties/>
+		<system-out>=======================================
+  STABLE VECTOR VALIDATION SUITE
+=======================================
+
+=== Test 1: Bitwise Routing and Chunk Boundary Handling ===
+[NON-XML-CHAR-0x1B][32m[PASS][NON-XML-CHAR-0x1B][0m Chunk calculation and allocation sizing validated
+[NON-XML-CHAR-0x1B][32m[PASS][NON-XML-CHAR-0x1B][0m Read/write consistency verified across chunk boundaries
+
+=== Test 2: Pointer Stability Under Dynamic Growth ===
+[NON-XML-CHAR-0x1B][32m[PASS][NON-XML-CHAR-0x1B][0m Existing object addresses remain stable after expansion
+
+=== Test 3: Manual Chunk Allocation ===
+[NON-XML-CHAR-0x1B][32m[PASS][NON-XML-CHAR-0x1B][0m Manual chunk allocation and capacity tracking validated
+
+=== Test 4: Move Semantics Validation ===
+[NON-XML-CHAR-0x1B][32m[PASS][NON-XML-CHAR-0x1B][0m Move construction transfers chunk ownership correctly
+
+=== Test 5: Large Scale Expansion, Integrity and Performance ===
+[NON-XML-CHAR-0x1B][32m[PASS][NON-XML-CHAR-0x1B][0m Pointer stability preserved after million-element expansion
+[NON-XML-CHAR-0x1B][32m[PASS][NON-XML-CHAR-0x1B][0m Data integrity verified across 1M elements
+[PERF] Expansion 10k -&gt; 100k : 400625 ns
+[PERF] Expansion 100k -&gt; 1M : 1203834 ns
+[PERF] Average access latency : 3.53725 ns / element
+[NON-XML-CHAR-0x1B][32m[PASS][NON-XML-CHAR-0x1B][0m Expans...
+[This part of the test output was removed since it exceeds the threshold of 1024 bytes.]
+</system-out>
+	</testcase>
+	<testcase name="order_map" classname="order_map" time="0.219156" status="run">
+		<properties/>
+		<system-out>Opaque order map tests passed
+</system-out>
+	</testcase>
+	<testcase name="bounded_hash_map" classname="bounded_hash_map" time="0.256518" status="run">
+		<properties/>
+		<system-out>Bounded hash map tests passed
+</system-out>
+	</testcase>
+	<testcase name="session_sequence" classname="session_sequence" time="0.273553" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="session_identity_guard" classname="session_identity_guard" time="0.168218" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="channel_rebuild_coordinator" classname="channel_rebuild_coordinator" time="0.311021" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="channel_rebuild_owner" classname="channel_rebuild_owner" time="0.312353" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="bounded_message_buffer" classname="bounded_message_buffer" time="0.238866" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="recovery_retry_scheduler" classname="recovery_retry_scheduler" time="0.173841" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="state_consistency" classname="state_consistency" time="0.280973" status="run">
+		<properties/>
+		<system-out>State consistency tests passed
+</system-out>
+	</testcase>
+	<testcase name="state_digest" classname="state_digest" time="0.259512" status="run">
+		<properties/>
+		<system-out>State digest tests passed
+</system-out>
+	</testcase>
+	<testcase name="auxiliary_state" classname="auxiliary_state" time="0.181979" status="run">
+		<properties/>
+		<system-out>Auxiliary state tests passed
+</system-out>
+	</testcase>
+	<testcase name="order_attribution" classname="order_attribution" time="0.180511" status="run">
+		<properties/>
+		<system-out>Order attribution tests passed
+</system-out>
+	</testcase>
+	<testcase name="match_registry" classname="match_registry" time="0.251243" status="run">
+		<properties/>
+		<system-out>Match registry tests passed
+</system-out>
+	</testcase>
+	<testcase name="state_restore" classname="state_restore" time="0.298131" status="run">
+		<properties/>
+		<system-out>Complete state restore tests passed
+</system-out>
+	</testcase>
+	<testcase name="snapshot_record_codec" classname="snapshot_record_codec" time="0.171305" status="run">
+		<properties/>
+		<system-out>Snapshot structural record codec tests passed
+</system-out>
+	</testcase>
+	<testcase name="snapshot_event_codec" classname="snapshot_event_codec" time="0.213834" status="run">
+		<properties/>
+		<system-out>Snapshot state event codec tests passed
+</system-out>
+	</testcase>
+	<testcase name="journal_event_codec" classname="journal_event_codec" time="0.198756" status="run">
+		<properties/>
+		<system-out>Journal normalized-event codec tests passed
+</system-out>
+	</testcase>
+	<testcase name="journal_batch_codec" classname="journal_batch_codec" time="0.175851" status="run">
+		<properties/>
+		<system-out>Journal batch codec tests passed
+</system-out>
+	</testcase>
+	<testcase name="journal_file" classname="journal_file" time="0.290653" status="run">
+		<properties/>
+		<system-out>Crash-safe journal file tests passed
+</system-out>
+	</testcase>
+	<testcase name="transactional_restart" classname="transactional_restart" time="0.330215" status="run">
+		<properties/>
+		<system-out>Transactional snapshot and journal restart tests passed
+</system-out>
+	</testcase>
+	<testcase name="segmented_transactional_restart" classname="segmented_transactional_restart" time="1.01003" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="segmented_rotation_failure_campaign" classname="segmented_rotation_failure_campaign" time="2.84093" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="segmented_compaction_failure_campaign" classname="segmented_compaction_failure_campaign" time="2.76772" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="segmented_reclamation_plan" classname="segmented_reclamation_plan" time="3.25636" status="run">
+		<properties/>
+		<system-out>{"status":"prepared","candidate_id":9}
+lob-storage-qualify: record_sync failed
+lob-storage-qualify: same boot session; no reboot evidence
+lob-storage-qualify: record_decode failed
+</system-out>
+	</testcase>
+	<testcase name="normalized_event_commit" classname="normalized_event_commit" time="0.23452" status="run">
+		<properties/>
+		<system-out>Normalized-event commit boundary tests passed
+</system-out>
+	</testcase>
+	<testcase name="interpretation_export" classname="interpretation_export" time="0.244205" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="interpretation_protocol" classname="interpretation_protocol" time="0.169675" status="run">
+		<properties/>
+		<system-out>Interpretation protocol tests passed
+</system-out>
+	</testcase>
+	<testcase name="interpretation_consumer" classname="interpretation_consumer" time="0.159957" status="run">
+		<properties/>
+		<system-out>Interpretation consumer tests passed
+</system-out>
+	</testcase>
+	<testcase name="interpretation_delivery" classname="interpretation_delivery" time="0.162391" status="run">
+		<properties/>
+		<system-out>interpretation delivery tests passed
+</system-out>
+	</testcase>
+	<testcase name="bounded_interpretation_delivery_queue" classname="bounded_interpretation_delivery_queue" time="0.156452" status="run">
+		<properties/>
+		<system-out>bounded interpretation delivery queue tests passed
+</system-out>
+	</testcase>
+	<testcase name="streaming_interpretation_delivery_queue" classname="streaming_interpretation_delivery_queue" time="0.155762" status="run">
+		<properties/>
+		<system-out>streaming interpretation delivery queue tests passed
+</system-out>
+	</testcase>
+	<testcase name="interpretation_delivery_codec" classname="interpretation_delivery_codec" time="0.230567" status="run">
+		<properties/>
+		<system-out>interpretation delivery codec tests passed
+</system-out>
+	</testcase>
+	<testcase name="interpretation_delivery_file" classname="interpretation_delivery_file" time="0.240116" status="run">
+		<properties/>
+		<system-out>interpretation delivery file tests passed
+</system-out>
+	</testcase>
+	<testcase name="interpretation_delivery_io_failures" classname="interpretation_delivery_io_failures" time="0.167004" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="interpretation_delivery_crash_campaign" classname="interpretation_delivery_crash_campaign" time="0.455479" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="segmented_interpretation_delivery" classname="segmented_interpretation_delivery" time="0.204636" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="interpretation_delivery_segment_catalog" classname="interpretation_delivery_segment_catalog" time="0.219218" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="interpretation_delivery_catalog_chain" classname="interpretation_delivery_catalog_chain" time="0.160083" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="interpretation_delivery_catalog_chain_verifier" classname="interpretation_delivery_catalog_chain_verifier" time="0.161592" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="interpretation_delivery_catalog_chain_file_verifier" classname="interpretation_delivery_catalog_chain_file_verifier" time="0.395947" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="interpretation_delivery_catalog_chain_file" classname="interpretation_delivery_catalog_chain_file" time="0.180648" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="interpretation_delivery_catalog_chain_failures" classname="interpretation_delivery_catalog_chain_failures" time="0.410353" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="interpretation_delivery_catalog_chain_authority" classname="interpretation_delivery_catalog_chain_authority" time="0.733142" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="interpretation_delivery_catalog_chain_bootstrap" classname="interpretation_delivery_catalog_chain_bootstrap" time="0.394876" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="interpretation_delivery_catalog_chain_bootstrap_failures" classname="interpretation_delivery_catalog_chain_bootstrap_failures" time="1.63434" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="interpretation_delivery_catalog_chain_recovery" classname="interpretation_delivery_catalog_chain_recovery" time="0.289962" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="interpretation_delivery_catalog_chain_rotation" classname="interpretation_delivery_catalog_chain_rotation" time="0.162564" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="interpretation_delivery_catalog_chain_rotation_transaction" classname="interpretation_delivery_catalog_chain_rotation_transaction" time="0.206735" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="interpretation_delivery_catalog_chain_rotation_transaction_failures" classname="interpretation_delivery_catalog_chain_rotation_transaction_failures" time="0.780526" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="interpretation_delivery_catalog_epoch_transition" classname="interpretation_delivery_catalog_epoch_transition" time="0.18306" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="interpretation_delivery_catalog_epoch_transaction" classname="interpretation_delivery_catalog_epoch_transaction" time="0.257892" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="interpretation_delivery_catalog_epoch_transaction_failures" classname="interpretation_delivery_catalog_epoch_transaction_failures" time="1.89758" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="interpretation_delivery_segment_catalog_file" classname="interpretation_delivery_segment_catalog_file" time="0.316524" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="interpretation_delivery_catalog_failures" classname="interpretation_delivery_catalog_failures" time="0.541627" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="interpretation_delivery_segment_rotation" classname="interpretation_delivery_segment_rotation" time="0.299901" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="interpretation_delivery_segment_authority" classname="interpretation_delivery_segment_authority" time="0.26717" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="interpretation_delivery_segment_bootstrap" classname="interpretation_delivery_segment_bootstrap" time="0.188417" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="interpretation_delivery_segment_recovery" classname="interpretation_delivery_segment_recovery" time="0.187488" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="interpretation_delivery_bootstrap_failures" classname="interpretation_delivery_bootstrap_failures" time="0.507374" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="interpretation_delivery_rotation_failures" classname="interpretation_delivery_rotation_failures" time="1.12746" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="interpretation_delivery_rotation_policy" classname="interpretation_delivery_rotation_policy" time="0.25236" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="async_interpretation_delivery_file_sink" classname="async_interpretation_delivery_file_sink" time="0.28343" status="run">
+		<properties/>
+		<system-out>async interpretation delivery file sink tests passed
+</system-out>
+	</testcase>
+	<testcase name="async_interpretation_delivery_catalog_chain_rotation" classname="async_interpretation_delivery_catalog_chain_rotation" time="0.223283" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="async_interpretation_delivery_catalog_chain_rotation_failures" classname="async_interpretation_delivery_catalog_chain_rotation_failures" time="3.6909" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="async_interpretation_delivery_rotation_failures" classname="async_interpretation_delivery_rotation_failures" time="1.58873" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="interpretation_transport" classname="interpretation_transport" time="0.238353" status="run">
+		<properties/>
+		<system-out>Interpretation transport tests passed
+</system-out>
+	</testcase>
+	<testcase name="interpretation_publication_bridge" classname="interpretation_publication_bridge" time="0.233576" status="run">
+		<properties/>
+		<system-out>Interpretation publication bridge tests passed
+</system-out>
+	</testcase>
+	<testcase name="interpretation_control_transport" classname="interpretation_control_transport" time="0.285616" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="interpretation_replay_history" classname="interpretation_replay_history" time="0.243738" status="run">
+		<properties/>
+		<system-out>Interpretation replay history tests passed
+</system-out>
+	</testcase>
+	<testcase name="interpretation_replay_transport" classname="interpretation_replay_transport" time="0.274694" status="run">
+		<properties/>
+		<system-out>Unix interpretation replay transport tests passed
+</system-out>
+	</testcase>
+	<testcase name="interpretation_replay_validator" classname="interpretation_replay_validator" time="0.183275" status="run">
+		<properties/>
+		<system-out>Interpretation replay validator tests passed
+</system-out>
+	</testcase>
+	<testcase name="interpretation_recovery_state_machine" classname="interpretation_recovery_state_machine" time="0.293334" status="run">
+		<properties/>
+		<system-out>Interpretation recovery state-machine tests passed
+</system-out>
+	</testcase>
+	<testcase name="interpretation_recovery_client" classname="interpretation_recovery_client" time="0.242452" status="run">
+		<properties/>
+		<system-out>Unix interpretation recovery client tests passed
+</system-out>
+	</testcase>
+	<testcase name="interpretation_reconnect_policy" classname="interpretation_reconnect_policy" time="0.280662" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="interpretation_client_supervisor" classname="interpretation_client_supervisor" time="0.180679" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="interpretation_client_config" classname="interpretation_client_config" time="0.284033" status="run">
+		<properties/>
+		<system-out>{"level":"WARN","event":"interpretation_client_connect_deferred","generation":0}
+{"level":"INFO","event":"interpretation_client_stopping","generation":0}
+{"level":"INFO","event":"interpretation_client_delivery_segment_initialized","generation":1}
+{"level":"WARN","event":"interpretation_client_connect_deferred","generation":0}
+{"level":"INFO","event":"interpretation_client_stopping","generation":0}
+{"level":"INFO","event":"interpretation_client_delivery_segment_repaired","generation":1}
+{"level":"WARN","event":"interpretation_client_connect_deferred","generation":0}
+{"level":"INFO","event":"interpretation_client_stopping","generation":0}
+{"level":"INFO","event":"interpretation_client_delivery_segment_initialized","generation":1}
+{"level":"WARN","event":"interpretation_client_connect_deferred","generation":0}
+{"level":"INFO","event":"interpretation_client_stopping","generation":0}
+{"level":"INFO","event":"interpretation_client_delivery_segment_selected","generation":1}
+{"level":"WARN","event":"interpretation_cl...
+[This part of the test output was removed since it exceeds the threshold of 1024 bytes.]
+</system-out>
+	</testcase>
+	<testcase name="interpretation_client_chained_delivery" classname="interpretation_client_chained_delivery" time="0.383748" status="run">
+		<properties/>
+		<system-out>{"level":"INFO","event":"interpretation_client_delivery_chain_initialized","generation":1}
+{"level":"WARN","event":"interpretation_client_connect_deferred","generation":0}
+{"level":"INFO","event":"interpretation_client_stopping","generation":0}
+{"level":"INFO","event":"interpretation_client_delivery_chain_selected","generation":1}
+{"level":"WARN","event":"interpretation_client_connect_deferred","generation":0}
+{"level":"INFO","event":"interpretation_client_delivery_chain_rotated","generation":2}
+{"level":"INFO","event":"interpretation_client_stopping","generation":0}
+{"level":"INFO","event":"interpretation_client_delivery_chain_selected","generation":2}
+{"level":"WARN","event":"interpretation_client_connect_deferred","generation":0}
+{"level":"INFO","event":"interpretation_client_delivery_chain_rotated","generation":3}
+{"level":"INFO","event":"interpretation_client_stopping","generation":0}
+{"level":"INFO","event":"interpretation_client_delivery_chain_migrated","generation":1}
+{"level":"WARN","event":"interpre...
+[This part of the test output was removed since it exceeds the threshold of 1024 bytes.]
+</system-out>
+	</testcase>
+	<testcase name="interpretation_client_rotation_failure_campaign" classname="interpretation_client_rotation_failure_campaign" time="3.33323" status="run">
+		<properties/>
+		<system-out>{"level":"INFO","event":"interpretation_client_delivery_segment_selected","generation":1}
+{"level":"WARN","event":"interpretation_client_connect_deferred","generation":0}
+{"level":"INFO","event":"interpretation_client_delivery_segment_selected","generation":1}
+{"level":"WARN","event":"interpretation_client_connect_deferred","generation":0}
+{"level":"INFO","event":"interpretation_client_delivery_segment_rotated","generation":2}
+{"level":"INFO","event":"interpretation_client_stopping","generation":0}
+{"level":"INFO","event":"interpretation_client_delivery_segment_selected","generation":2}
+{"level":"WARN","event":"interpretation_client_connect_deferred","generation":0}
+{"level":"INFO","event":"interpretation_client_delivery_segment_rotated","generation":3}
+{"level":"INFO","event":"interpretation_client_stopping","generation":0}
+{"level":"INFO","event":"interpretation_client_delivery_segment_selected","generation":1}
+{"level":"WARN","event":"interpretation_client_connect_deferred","generation":0}
+{"level":"INFO",...
+[This part of the test output was removed since it exceeds the threshold of 1024 bytes.]
+</system-out>
+	</testcase>
+	<testcase name="interpretation_client_chained_rotation_failure_campaign" classname="interpretation_client_chained_rotation_failure_campaign" time="6.42182" status="run">
+		<properties/>
+		<system-out>{"level":"INFO","event":"interpretation_client_delivery_chain_selected","generation":1}
+{"level":"WARN","event":"interpretation_client_connect_deferred","generation":0}
+{"level":"INFO","event":"interpretation_client_delivery_chain_selected","generation":1}
+{"level":"WARN","event":"interpretation_client_connect_deferred","generation":0}
+{"level":"INFO","event":"interpretation_client_delivery_chain_rotated","generation":2}
+{"level":"INFO","event":"interpretation_client_stopping","generation":0}
+{"level":"INFO","event":"interpretation_client_delivery_chain_selected","generation":2}
+{"level":"WARN","event":"interpretation_client_connect_deferred","generation":0}
+{"level":"INFO","event":"interpretation_client_delivery_chain_rotated","generation":3}
+{"level":"INFO","event":"interpretation_client_stopping","generation":0}
+{"level":"INFO","event":"interpretation_client_delivery_chain_selected","generation":1}
+{"level":"WARN","event":"interpretation_client_connect_deferred","generation":0}
+{"level":"INFO","event":"int...
+[This part of the test output was removed since it exceeds the threshold of 1024 bytes.]
+</system-out>
+	</testcase>
+	<testcase name="interpretation_client_operability" classname="interpretation_client_operability" time="0.319953" status="run">
+		<properties/>
+		<system-out>{"level":"ERROR","event":"interpretation_client_delivery_chain_recovery_failed","generation":0,"status":3}
+{"level":"WARN","event":"interpretation_client_connect_deferred","generation":0}
+{"level":"ERROR","event":"interpretation_client_reconnect_exhausted","generation":0}
+{"level":"INFO","event":"interpretation_client_delivery_chain_selected","generation":1}
+{"level":"WARN","event":"interpretation_client_connect_deferred","generation":0}
+{"level":"ERROR","event":"interpretation_client_delivery_rotation_failed","generation":0,"status":7}
+</system-out>
+	</testcase>
+	<testcase name="deterministic_replay_probe" classname="deterministic_replay_probe" time="0.203705" status="run">
+		<properties/>
+		<system-out>schema=deterministic-replay-probe-v1
+events=7
+state_sha256=35fb86c0c9cc2e849d59dc079a5816d4361b6f293cc30b8c2426a270f8d96bdd
+</system-out>
+	</testcase>
+	<testcase name="portable_runtime_persistence" classname="portable_runtime_persistence" time="0.333735" status="run">
+		<properties/>
+		<system-out>Portable runtime persistence tests passed
+</system-out>
+	</testcase>
+	<testcase name="persistence_crash_campaign" classname="persistence_crash_campaign" time="0.701906" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="persistence_io_failures" classname="persistence_io_failures" time="0.46944" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="persistence_manifest" classname="persistence_manifest" time="0.287493" status="run">
+		<properties/>
+		<system-out>Persistence manifest tests passed
+</system-out>
+	</testcase>
+	<testcase name="manifest_failure_campaign" classname="manifest_failure_campaign" time="0.985094" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="journal_segment_catalog" classname="journal_segment_catalog" time="0.269836" status="run">
+		<properties/>
+		<system-out>Journal segment catalog tests passed
+</system-out>
+	</testcase>
+	<testcase name="journal_segment_catalog_failures" classname="journal_segment_catalog_failures" time="0.41143" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="segment_catalog_authority" classname="segment_catalog_authority" time="0.206092" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="segmented_journal" classname="segmented_journal" time="0.226985" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="domain_types" classname="domain_types" time="0.188432" status="run">
+		<properties/>
+		<system-out>Domain type tests passed
+</system-out>
+	</testcase>
+	<testcase name="portable_binary" classname="portable_binary" time="0.187175" status="run">
+		<properties/>
+		<system-out>Portable binary codec tests passed
+</system-out>
+	</testcase>
+	<testcase name="normalized_events" classname="normalized_events" time="0.353492" status="run">
+		<properties/>
+		<system-out>Normalized event and result tests passed
+</system-out>
+	</testcase>
+	<testcase name="itch50_wire" classname="itch50_wire" time="0.185895" status="run">
+		<properties/>
+		<system-out>ITCH 5.0 wire foundation tests passed
+</system-out>
+	</testcase>
+	<testcase name="mold_udp64" classname="mold_udp64" time="0.34211" status="run">
+		<properties/>
+		<system-out>MoldUDP64 framing tests passed
+</system-out>
+	</testcase>
+	<testcase name="network_frames" classname="network_frames" time="0.204103" status="run">
+		<properties/>
+		<system-out>Ethernet/VLAN/IP/UDP validation tests passed
+</system-out>
+	</testcase>
+	<testcase name="engine_apply" classname="engine_apply" time="0.345603" status="run">
+		<properties/>
+		<system-out>Engine apply tests passed
+</system-out>
+	</testcase>
+	<testcase name="legacy_adapter" classname="legacy_adapter" time="0.191838" status="run">
+		<properties/>
+		<system-out>Legacy adapter tests passed
+</system-out>
+	</testcase>
+	<testcase name="nasdaq_itch50_adapter" classname="nasdaq_itch50_adapter" time="0.292106" status="run">
+		<properties/>
+		<system-out>Nasdaq ITCH 5.0 adapter foundation tests passed
+</system-out>
+	</testcase>
+	<testcase name="nasdaq_itch50_admin" classname="nasdaq_itch50_admin" time="0.178995" status="run">
+		<properties/>
+		<system-out>Nasdaq ITCH 5.0 administration tests passed
+</system-out>
+	</testcase>
+	<testcase name="nasdaq_itch50_auction" classname="nasdaq_itch50_auction" time="0.353973" status="run">
+		<properties/>
+		<system-out>Nasdaq ITCH 5.0 auction/status tests passed
+</system-out>
+	</testcase>
+	<testcase name="nasdaq_itch50_orders" classname="nasdaq_itch50_orders" time="0.181154" status="run">
+		<properties/>
+		<system-out>Nasdaq ITCH 5.0 order-message tests passed
+</system-out>
+	</testcase>
+	<testcase name="nasdaq_itch50_trades" classname="nasdaq_itch50_trades" time="0.336938" status="run">
+		<properties/>
+		<system-out>Nasdaq ITCH 5.0 trade/imbalance tests passed
+</system-out>
+	</testcase>
+	<testcase name="nasdaq_pipeline" classname="nasdaq_pipeline" time="0.206423" status="run">
+		<properties/>
+		<system-out>Nasdaq ingestion selection tests passed
+</system-out>
+	</testcase>
+	<testcase name="packet_encoder" classname="packet_encoder" time="0.309336" status="run">
+		<properties/>
+		<system-out>Complete-packet encoder tests passed
+</system-out>
+	</testcase>
+	<testcase name="itch50_encoder" classname="itch50_encoder" time="0.180715" status="run">
+		<properties/>
+		<system-out>Typed Nasdaq ITCH encoder tests passed
+</system-out>
+	</testcase>
+	<testcase name="scenario_dsl" classname="scenario_dsl" time="0.342773" status="run">
+		<properties/>
+		<system-out>Strict scenario DSL foundation tests passed
+</system-out>
+	</testcase>
+	<testcase name="scenario_pcap" classname="scenario_pcap" time="0.199304" status="run">
+		<properties/>
+		<system-out>Deterministic scenario PCAP tests passed
+</system-out>
+	</testcase>
+	<testcase name="scenario_emitter" classname="scenario_emitter" time="0.335583" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="scenario_mutation" classname="scenario_mutation" time="0.19555" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="phase2_end_to_end" classname="phase2_end_to_end" time="0.46387" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="portable_runtime_cycle" classname="portable_runtime_cycle" time="0.82212" status="run">
+		<properties/>
+		<system-out>[INFO] Non-Linux OS detected: Core pinning bypassed for core 2
+[INFO] Non-Linux OS detected: Core pinning bypassed for core {"ts_ms":3
+1796116668161,"level":"INFO","event":"runtime_started[INFO] Non-Linux OS detected: Core pinning bypassed for core 4
+","detail":"replay"}
+[INFO] Non-Linux OS detected: Core pinning bypassed for core 2
+{"ts_ms":[INFO] Non-Linux OS detected: Core pinning bypassed for core 3
+1796116668425[INFO] Non-Linux OS detected: Core pinning bypassed for core ,"level":"4
+INFO","event":"runtime_started","detail":"replay"}
+</system-out>
+	</testcase>
+	<testcase name="runtime_config" classname="runtime_config" time="0.265037" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="correctness" classname="correctness" time="0.290333" status="run">
+		<properties/>
+		<system-out>[INFO] Non-Linux OS detected: Core pinning bypassed for core 3
+[INFO] Non-Linux OS detected: Core pinning bypassed for core 4
+[INFO] Non-Linux OS detected: Core pinning bypassed for core 3
+[INFO] Non-Linux OS detected: Core pinning bypassed for core 4
+CORRECTNESS TESTS PASSED
+</system-out>
+	</testcase>
+	<testcase name="generate_test_capture" classname="generate_test_capture" time="0.071865" status="run">
+		<properties/>
+		<system-out>wrote /local/local_host/admission/low-latency-lob-engine/build-low-native-san/test_capture.pcap
+</system-out>
+	</testcase>
+	<testcase name="pcap_reader" classname="pcap_reader" time="0.17527" status="run">
+		<properties/>
+		<system-out>=== Starting IO test suite ===
+[TEST] test_file_not_foundPASSED
+[TEST] test_valid_pcap_parsingPASSED (3 packets read, 0 MB of payload)
+[BENCHMARK] Starting throughput test on /local/local_host/admission/low-latency-lob-engine/build-low-native-san/test_capture.pcap...
+----------------------------------------
+Memory mapping time       : 0.016333 ms
+Complete read time        : 8.3e-08 seconds
+Total data processed      : 0.000277519 MB
+Processing throughput     : 3343.61 MB/s
+----------------------------------------
+=== All tests completed successfully ===
+</system-out>
+	</testcase>
+	<testcase name="pcap_validation" classname="pcap_validation" time="0.25657" status="run">
+		<properties/>
+		<system-out>Classic PCAP validation tests passed
+</system-out>
+	</testcase>
+	<testcase name="ingestion_pipeline" classname="ingestion_pipeline" time="0.762447" status="run">
+		<properties/>
+		<system-out>=== Starting pipeline test suite ===
+
+[TEST] ITCH data extraction validation (sample of 15 packets)...
+--------------------------------------------------
+--------------------------------------------------
+Visual validation completed.
+
+[BENCHMARK] Starting full pipeline throughput test (I/O + Decode) on /local/local_host/admission/low-latency-lob-engine/build-low-native-san/test_capture.pcap...
+----------------------------------------
+Memory mapping time       : 268.559 ms
+Total processing time     : 2.583e-06 seconds
+Packets processed         : 3
+Processed data volume     : 0.000277519 MB
+Pipeline throughput       : 107.441 MB/s
+----------------------------------------
+[TEST] test_binary_translation... PASSED (Memory layout and endianness validated)
+=== All tests completed successfully ===
+</system-out>
+	</testcase>
+	<testcase name="smoke_pipeline" classname="smoke_pipeline" time="1.03703" status="run">
+		<properties/>
+		<system-out>[INFO] Non-Linux OS detected: Core pinning bypassed for core 0
+[INFO] Non-Linux OS detected: Core pinning bypassed for core 0
+
+[LATENCY FINAL]
+  TSC frequency: 1.000 cycles/ns
+  stage                  samples       mean       p50       p90       p99     p99.9        max
+  -------------------- ----------- --------- --------- --------- --------- --------- ---------
+  parse                         0       0.0       0.0       0.0       0.0       0.0       0.0 ns
+  decode                        0       0.0       0.0       0.0       0.0       0.0       0.0 ns
+  book_update                   0       0.0       0.0       0.0       0.0       0.0       0.0 ns
+  publish                       0       0.0       0.0       0.0       0.0       0.0       0.0 ns
+  end_to_end                    0       0.0       0.0       0.0       0.0       0.0       0.0 ns
+
+  Inclusive pipeline view:
+    parse       = Ethernet/IP/UDP + Mold validation (packet boundary)
+    decode      = ITCH dispatch and field decoding
+    book_update = LobEng...
+[This part of the test output was removed since it exceeds the threshold of 1024 bytes.]
+</system-out>
+	</testcase>
+	<testcase name="lob_engine_usage" classname="lob_engine_usage" time="0.329641" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="lob_live_usage" classname="lob_live_usage" time="0.266681" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="lob_replay_usage" classname="lob_replay_usage" time="0.205295" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="lob_sim_usage" classname="lob_sim_usage" time="0.255953" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="lob_interpretation_client_usage" classname="lob_interpretation_client_usage" time="0.285113" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="lob_live_rejects_replay_config" classname="lob_live_rejects_replay_config" time="0.0450753" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="lob_replay_rejects_live_config" classname="lob_replay_rejects_live_config" time="0.0379785" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+</testsuite>
